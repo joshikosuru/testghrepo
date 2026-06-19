@@ -1,0 +1,21 @@
+name: Manual Approval Demo
+
+on:
+  workflow_dispatch:
+
+jobs:
+  step-1:
+    name: Step 1
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print Step 1
+        run: echo "Step 1"
+
+  step-2:
+    name: Step 2
+    needs: step-1
+    runs-on: ubuntu-latest
+    environment: manual-approval
+    steps:
+      - name: Print Step 2
+        run: echo "Step 2"
